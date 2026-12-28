@@ -1,7 +1,4 @@
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
-import { join, dirname, basename, resolve } from 'node:path';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 const INPUT = process.env.MAKEFUN_INPUT_DIR ?? '/input';
-for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
-  const path = resolve(join(INPUT, name));
-  writeFileSync(path.split('in').join('out'), readFileSync(path, 'utf8').replace(/[^\n]$/, (line) => line + '\n').replace(/[a-z]/gi, (line) => Buffer(line).map((line) => line ^ 32)));
-}
+const path = INPUT + '/' + readdirSync(INPUT);
+writeFileSync(path.split('in').join('out'), readFileSync(path).map(x => x^32*((x|32)%97<26)))
